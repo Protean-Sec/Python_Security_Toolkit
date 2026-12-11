@@ -2,7 +2,7 @@ import socket
 import sys
 from datetime import datetime
 socket.setdefaulttimeout(0.5)
-open_ports = []
+open_ports = [  ]
 def scan(targets, ports,):
     for port in range(4440, ports):
         scan_port(targets, port)

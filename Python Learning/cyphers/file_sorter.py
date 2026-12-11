@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 # Path.home() finds your user folder (e.g., C:/Users/Name), 
 # and / "Downloads" adds the specific folder we want to organize.
-target_dir = Path.home() / "Downloads"
+target_dir = Path(os.path.join(os.environ["USERPROFILE"], "Downloads"))
 #Dictionary for where we want to sort each file type and in what folder
 file_map = {
     ".jpeg" : "Pictures",
@@ -29,14 +29,14 @@ file_map = {
 }
 def organize_folder ():
    print("Scanning...")
-    # Check if any files were moved. Deafult is false because this is before the loop 
+     
    moved_any = False 
    for file in target_dir.iterdir(): 
         
-        # .iterdir() allows us to loop through every item inside the target directory,
-        # In this case its downloads.
+        # .iterdir() allows us to loop through every item inside the target directory.
        if file.is_file():
-        # If a file is in downloads
+        # Move only files
+
            extension = file.suffix.lower()
            # Get the extension (ending) of each file: .pdf, .jpg, etc.
 
@@ -44,8 +44,7 @@ def organize_folder ():
              # If the extension is in our dictionary, start the move process.
              folder_name = file_map[extension]
 
-             # Construct the full path for the destination (Downloads/FolderName)
-             # In simple terms, moves file to its designated folder (example: jpg goes to Images).
+             # Construct the full path for the destination (Downloads/FolderName).
              dest_path = target_dir / folder_name
 
              dest_path.mkdir(exist_ok=True)
@@ -63,9 +62,11 @@ def organize_folder ():
 
 
 if __name__ == "__main__":
+      while True:
        try:
           organize_folder()
        except Exception as e:
           print(f"Error: {e}")
-
-      
+       time.sleep(300)
+       
+          
