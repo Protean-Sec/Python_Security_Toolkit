@@ -2,8 +2,11 @@ import socket
 import ssl
 
 #Temporary loop
-for i in range(0,5):
+while True:
     name_website = input("Enter a website name:  ").lower().strip()
+    if name_website == "exit":
+            print("Goodbye \n")
+            break
 # Safety net so bad domains or broken certificates don't crash the script
     try:
         #Step 1: Open a standard TCP connection to the website on port 443 (HTTPS)
@@ -19,7 +22,7 @@ for i in range(0,5):
         #Print the negotiated TLS version, the Certificate Authority (issuer), and the expiration date (notAfter)
         print(f"{name_website} uses {TSL_rules.version()}, issued by  {cert['issuer']}, expires on {cert['notAfter']} \n ")
 
-        #IMPORTANT ALWAYS CLOSE encryptec connections so we don't leave sockets hanging open
+        #IMPORTANT ALWAYS CLOSE encryption connections so we don't leave sockets hanging open
         TSL_rules.close()
 
 
